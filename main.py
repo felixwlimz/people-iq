@@ -464,7 +464,7 @@ if module == "🏠  Overview":
 
     col3, col4 = st.columns(2)
     with col3:
-        fig3 = px.scatter(df.sample(400), x="engagement_score", y="monthly_salary",
+        fig3 = px.scatter(df.sample(min(400, len(df))), x="engagement_score", y="monthly_salary",
                           color="attrition", symbol="department",
                           color_discrete_map={0: C_PERFORMANCE, 1: C_ATTRITION},
                           size_max=7, opacity=0.7)
@@ -792,7 +792,7 @@ elif module == "🚀  Promotion Readiness":
     with t2:
         col1, col2 = st.columns(2)
         with col1:
-            fig = px.scatter(df_m.sample(300), x="last_promotion_yrs", y="promo_prob",
+            fig = px.scatter(df_m.sample(min(300, len(df_m))), x="last_promotion_yrs", y="promo_prob",
                              color="promo_band", size="manager_rating",
                              color_discrete_map={"🌟 Ready Now": C_PROMOTION, "🔄 Developing": C_PERFORMANCE, "🔵 Not Yet": C_MUTED})
             styled_fig(fig, 320, "Readiness vs Years Since Last Promotion", C_PROMOTION)
@@ -912,7 +912,7 @@ elif module == "🔥  Burnout Risk Detection":
             fig.update_layout(coloraxis_showscale=False, yaxis=dict(autorange="reversed"))
             st.plotly_chart(fig, use_container_width=True)
         with col2:
-            fig2 = px.scatter(df_m.sample(350), x="overtime_hours", y="engagement_score",
+            fig2 = px.scatter(df_m.sample(min(350, len(df_m))), x="overtime_hours", y="engagement_score",
                               color="burn_band", size="absenteeism_days",
                               color_discrete_map={"🔥 Critical": C_BURNOUT, "⚠️ Elevated": C_ATTRITION, "✅ Healthy": C_PROMOTION})
             styled_fig(fig2, 320, "Overtime vs Engagement — Burnout Signal", C_BURNOUT)
